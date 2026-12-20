@@ -1,4 +1,4 @@
-namespace core;
+namespace game_inventory_core;
 
 import std;
 

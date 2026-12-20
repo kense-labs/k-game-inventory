@@ -1,6 +1,6 @@
 package {
     name = "game_inventory"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1534 K 物品容器模型 (图形与媒体 / 交互应用)"

@@ -1,7 +1,7 @@
 namespace game_inventory;
 
 import std;
-import .internal.core;
+import .internal.game_inventory_core;
 
 struct Inventory {
     used_slots:  i64 = 0,
@@ -34,7 +34,7 @@ fn add_item(inv: Inventory&, qty: i64, unit_weight: i64, max_stack: i64) -> AddI
     if inv.weight + add_w > inv.max_weight {
         return AddItemResult { ok: false, rc: 2, .. };
     }
-    let need_slots = core::slots_needed(qty, max_stack);
+    let need_slots = game_inventory_core::slots_needed(qty, max_stack);
     if inv.used_slots + need_slots > inv.max_slots {
         return AddItemResult { ok: false, rc: 3, .. };
     }
