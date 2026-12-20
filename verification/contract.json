@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 背包物品容器模型，校验负重上限与最大槽位堆叠容量，超限时原子拒绝且不改动已有库存。",
+  "domain": "新增数量(0..10)、单格堆叠上限与负重上限共 24 组物品容器验证。",
+  "mutant": [
+    "    if inv.weight + add_w > inv.max_weight {",
+    "    if inv.weight + add_w > inv.max_weight + 100 {"
+  ]
+}
