@@ -18,7 +18,7 @@ struct AddItemResult {
     weight:     i64  = 0,
 }
 
-fn inventory_diagnostic(rc: i64) -> const u8[:] {
+inline fn inventory_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_item_quantity_or_weight"; }
     if rc == 2 { return "inventory_weight_exceeded"; }
@@ -26,7 +26,7 @@ fn inventory_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn add_item(inv: Inventory&, qty: i64, unit_weight: i64, max_stack: i64) -> AddItemResult {
+inline fn add_item(inv: Inventory&, qty: i64, unit_weight: i64, max_stack: i64) -> AddItemResult {
     if qty <= 0 || unit_weight < 0 || max_stack <= 0 {
         return AddItemResult { ok: false, rc: 1, .. };
     }
